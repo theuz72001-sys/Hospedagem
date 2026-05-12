@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fazenda Itaygua — Hotel, Restaurante & Pesqueiro</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1E3A2F;
+    --verde-claro: #2D5241;
+    --ouro: #C9973D;
+    --ouro-claro: #E8B86D;
+    --creme: #F5EFE0;
+    --creme-escuro: #EDE3CC;
+    --marrom: #2A1A0A;
+    --branco: #FDFAF4;
+    --cinza: #6B6558;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--branco); color: var(--marrom); overflow-x: hidden; }
+
+  /* ───── NAVBAR ───── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 1.25rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(30,58,47,0.97);
+    backdrop-filter: blur(8px);
+    padding: 0.85rem 2.5rem;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; color: var(--branco);
+    letter-spacing: 0.05em; text-decoration: none;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .nav-logo span { color: var(--ouro-claro); }
+  .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(253,250,244,0.85); text-decoration: none;
+    font-size: 0.82rem; font-weight: 400; letter-spacing: 0.1em;
+    text-transform: uppercase; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--ouro-claro); }
+  .nav-cta {
+    background: var(--ouro); color: var(--marrom) !important;
+    padding: 0.55rem 1.4rem; border-radius: 2px;
+    font-weight: 500 !important; transition: background 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--ouro-claro) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--branco); display: block; transition: all 0.3s; }
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; background: var(--verde);
+    z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400;
+    color: var(--creme); text-decoration: none; transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--ouro-claro); }
+  .close-menu { position: absolute; top: 1.5rem; right: 2rem; background: none; border: none; cursor: pointer; }
+  .close-menu span { display: block; width: 28px; height: 1.5px; background: var(--creme); }
+  .close-menu span:first-child { transform: rotate(45deg) translate(1px, 1px); }
+  .close-menu span:last-child { transform: rotate(-45deg) translate(1px, -1px); }
+
+  /* ───── HERO ───── */
+  .hero {
+    height: 100vh; min-height: 600px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://fazendaitaygua.com.br/_assets/images/cfb84721cc4c1421dc65f09b88261537.png');
+    background-size: cover; background-position: center;
+    transform: scale(1.05);
+    transition: transform 8s ease;
+  }
+  .hero-bg.loaded { transform: scale(1); }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(15,35,25,0.55) 0%, rgba(15,35,25,0.3) 50%, rgba(15,35,25,0.7) 100%);
+  }
+  .hero-content { position: relative; text-align: center; padding: 1rem 2rem; }
+  .hero-badge {
+    display: inline-block; border: 1px solid rgba(201,151,61,0.6);
+    color: var(--ouro-claro); font-size: 0.72rem; letter-spacing: 0.25em;
+    text-transform: uppercase; padding: 0.45rem 1.4rem; margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.2s both;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 300;
+    color: var(--branco); line-height: 1.05; margin-bottom: 1.2rem;
+    animation: fadeUp 0.8s 0.4s both;
+  }
+  .hero-title em { font-style: italic; color: var(--ouro-claro); }
+  .hero-sub {
+    font-size: 1rem; color: rgba(253,250,244,0.8); max-width: 520px;
+    margin: 0 auto 2.5rem; line-height: 1.7; font-weight: 300;
+    animation: fadeUp 0.8s 0.6s both;
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.8s 0.8s both; }
+  .btn-primary {
+    background: var(--ouro); color: var(--marrom);
+    padding: 0.9rem 2.2rem; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; border: none;
+    cursor: pointer; border-radius: 2px; text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--ouro-claro); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--branco);
+    border: 1px solid rgba(253,250,244,0.5);
+    padding: 0.9rem 2.2rem; font-size: 0.85rem; font-weight: 400;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; border-radius: 2px; text-decoration: none;
+    transition: border-color 0.3s, background 0.3s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--branco); background: rgba(253,250,244,0.1); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(253,250,244,0.6); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-line { width: 1px; height: 40px; background: rgba(253,250,244,0.4); }
+
+  /* ───── SECTIONS ───── */
+  section { padding: 6rem 2.5rem; }
+  .section-tag {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--ouro); margin-bottom: 0.8rem; display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 400; line-height: 1.15;
+    color: var(--verde); margin-bottom: 1.2rem;
+  }
+  .section-title em { font-style: italic; }
+  .section-body { font-size: 0.95rem; color: var(--cinza); line-height: 1.8; max-width: 560px; font-weight: 300; }
+  .divider { width: 60px; height: 1px; background: var(--ouro); margin: 1.5rem 0; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* ───── ABOUT ───── */
+  .about { background: var(--branco); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-img { position: relative; }
+  .about-img img { width: 100%; height: 520px; object-fit: cover; border-radius: 2px; }
+  .about-badge-box {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    background: var(--verde); color: var(--creme);
+    padding: 1.8rem 2rem; text-align: center; min-width: 160px;
+  }
+  .about-badge-box .num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: var(--ouro-claro); line-height: 1; }
+  .about-badge-box .label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 0.3rem; }
+  .stats-row { display: flex; gap: 2rem; margin-top: 2.5rem; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--verde); font-weight: 400; }
+  .stat-label { font-size: 0.75rem; color: var(--cinza); letter-spacing: 0.1em; text-transform: uppercase; }
+  .stat-divider { width: 1px; background: var(--creme-escuro); }
+
+  /* ───── ACOMODAÇÕES ───── */
+  .quartos { background: var(--creme); }
+  .quartos-header { text-align: center; margin-bottom: 3.5rem; }
+  .quartos-header .section-body { margin: 0 auto; }
+  .quartos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .quarto-card { background: var(--branco); overflow: hidden; border-radius: 2px; transition: transform 0.3s; }
+  .quarto-card:hover { transform: translateY(-6px); }
+  .quarto-card img { width: 100%; height: 240px; object-fit: cover; transition: transform 0.5s; }
+  .quarto-card:hover img { transform: scale(1.04); }
+  .quarto-info { padding: 1.5rem; }
+  .quarto-tipo { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ouro); margin-bottom: 0.5rem; }
+  .quarto-nome { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--verde); margin-bottom: 0.8rem; }
+  .quarto-desc { font-size: 0.85rem; color: var(--cinza); line-height: 1.7; margin-bottom: 1.2rem; font-weight: 300; }
+  .quarto-amenities { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .amenity { font-size: 0.7rem; color: var(--cinza); background: var(--creme); padding: 0.3rem 0.7rem; border-radius: 1px; }
+
+  /* ───── RESTAURANTE ───── */
+  .restaurante { background: var(--verde); color: var(--creme); }
+  .rest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .rest-grid .section-title { color: var(--creme); }
+  .rest-grid .section-body { color: rgba(245,239,224,0.75); }
+  .rest-grid .section-tag { color: var(--ouro-claro); }
+  .rest-grid .divider { background: var(--ouro-claro); }
+  .menu-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .menu-item { border-top: 1px solid rgba(245,239,224,0.2); padding: 1rem 0; }
+  .menu-item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--creme); }
+  .menu-item-desc { font-size: 0.78rem; color: rgba(245,239,224,0.55); margin-top: 0.2rem; font-weight: 300; }
+  .rest-img { position: relative; }
+  .rest-img img { width: 100%; height: 540px; object-fit: cover; }
+  .rest-hours {
+    position: absolute; bottom: 2rem; left: -1.5rem;
+    background: var(--ouro); color: var(--marrom); padding: 1.5rem 2rem;
+  }
+  .rest-hours h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .rest-hours p { font-size: 0.78rem; line-height: 1.6; }
+
+  /* ───── LAZER ───── */
+  .lazer { background: var(--branco); }
+  .lazer-header { margin-bottom: 3.5rem; }
+  .lazer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .lazer-card { position: relative; overflow: hidden; height: 320px; cursor: pointer; }
+  .lazer-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .lazer-card:hover img { transform: scale(1.06); }
+  .lazer-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(30,58,47,0.85) 0%, transparent 60%);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem;
+    transition: background 0.3s;
+  }
+  .lazer-card:hover .lazer-overlay { background: linear-gradient(to top, rgba(30,58,47,0.92) 0%, rgba(30,58,47,0.2) 100%); }
+  .lazer-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .lazer-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--branco); }
+  .lazer-desc { font-size: 0.78rem; color: rgba(253,250,244,0.7); margin-top: 0.4rem; max-height: 0; overflow: hidden; transition: max-height 0.3s; font-weight: 300; }
+  .lazer-card:hover .lazer-desc { max-height: 80px; }
+
+  /* ───── GALERIA ───── */
+  .galeria { background: var(--creme); }
+  .galeria-header { text-align: center; margin-bottom: 3rem; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 220px 220px;
+    gap: 0.75rem;
+  }
+  .gallery-item { overflow: hidden; cursor: pointer; }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery-item:nth-child(4) { grid-column: span 2; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-more { text-align: center; margin-top: 2rem; }
+
+  /* ───── DEPOIMENTOS ───── */
+  .depoimentos { background: var(--verde); padding: 5rem 2.5rem; }
+  .dep-header { text-align: center; margin-bottom: 3rem; }
+  .dep-header .section-title { color: var(--creme); }
+  .dep-header .section-tag { color: var(--ouro-claro); }
+  .dep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .dep-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(245,239,224,0.12); padding: 2rem; }
+  .dep-stars { color: var(--ouro-claro); font-size: 0.9rem; margin-bottom: 1rem; }
+  .dep-text { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: rgba(245,239,224,0.85); line-height: 1.6; font-style: italic; }
+  .dep-author { margin-top: 1.2rem; font-size: 0.75rem; color: rgba(245,239,224,0.5); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ───── RESERVAS ───── */
+  .reservas { background: var(--creme); }
+  .reservas-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+  .reservas .section-title { color: var(--verde); }
+  .reservas .divider { margin: 1.5rem auto; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; text-align: left; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group.full { grid-column: span 2; }
+  .form-group label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cinza); }
+  .form-group input, .form-group select, .form-group textarea {
+    background: var(--branco); border: 1px solid var(--creme-escuro);
+    padding: 0.85rem 1rem; font-size: 0.9rem; font-family: 'DM Sans', sans-serif;
+    color: var(--marrom); border-radius: 2px; outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--ouro); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit { margin-top: 1.5rem; text-align: center; }
+  .form-submit .btn-primary { padding: 1rem 3rem; font-size: 0.9rem; width: 100%; }
+  .form-note { font-size: 0.78rem; color: var(--cinza); margin-top: 1rem; }
+
+  /* ───── CONTATO ───── */
+  .contato { background: var(--marrom); padding: 5rem 2.5rem; }
+  .contato-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+  .contato-item { text-align: center; color: var(--creme); }
+  .contato-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .contato-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--ouro-claro); }
+  .contato-item p { font-size: 0.85rem; color: rgba(245,239,224,0.6); line-height: 1.6; font-weight: 300; }
+  .contato-item a { color: rgba(245,239,224,0.6); text-decoration: none; }
+  .contato-item a:hover { color: var(--ouro-claro); }
+
+  /* ───── FOOTER ───── */
+  footer { background: var(--verde); padding: 3rem 2.5rem; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--creme); }
+  .footer-logo span { color: var(--ouro-claro); }
+  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.78rem; color: rgba(245,239,224,0.5); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--ouro-claro); }
+  .footer-copy { font-size: 0.75rem; color: rgba(245,239,224,0.35); width: 100%; text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(245,239,224,0.1); }
+
+  /* ───── WHATSAPP ───── */
+  .whatsapp-btn {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+    width: 58px; height: 58px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2); text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 6px 25px rgba(0,0,0,0.3); }
+  .whatsapp-btn svg { width: 30px; height: 30px; fill: white; }
+
+  /* ───── ANIMATIONS ───── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ───── TOAST ───── */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--verde); color: var(--creme); padding: 1rem 2rem;
+    border-radius: 2px; font-size: 0.9rem; z-index: 9999;
+    transition: transform 0.4s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ───── RESPONSIVE ───── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-grid, .rest-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-badge-box { right: 0; bottom: -1rem; }
+    .quartos-grid { grid-template-columns: 1fr; }
+    .lazer-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: unset; }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 1; }
+    .dep-grid { grid-template-columns: 1fr; }
+    .contato-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: span 1; }
+    section { padding: 4rem 1.5rem; }
+    nav { padding: 1rem 1.5rem; }
+    nav.scrolled { padding: 0.75rem 1.5rem; }
+    .rest-hours { left: 0; bottom: 0; position: relative; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#inicio" class="nav-logo">Fazenda <span>Itaygua</span></a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#quartos">Acomodações</a></li>
+    <li><a href="#restaurante">Restaurante</a></li>
+    <li><a href="#lazer">Lazer</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#reservas" class="nav-cta">Reservar</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" onclick="toggleMenu()"><span></span><span></span></button>
+  <a href="#sobre" onclick="toggleMenu()">Sobre</a>
+  <a href="#quartos" onclick="toggleMenu()">Acomodações</a>
+  <a href="#restaurante" onclick="toggleMenu()">Restaurante</a>
+  <a href="#lazer" onclick="toggleMenu()">Lazer</a>
+  <a href="#galeria" onclick="toggleMenu()">Galeria</a>
+  <a href="#contato" onclick="toggleMenu()">Contato</a>
+  <a href="#reservas" onclick="toggleMenu()" style="color: var(--ouro-claro);">Reservar Agora</a>
+</div>
+
+<!-- HERO -->
+<section id="inicio" class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Ribeirão Preto, SP — Há 30 anos conectando você à natureza</div>
+    <h1 class="hero-title">Um refúgio de<br><em>natureza e conforto</em></h1>
+    <p class="hero-sub">Hotel, restaurante e pesqueiro no coração do interior paulista. Onde a cidade desaparece e a paz toma conta.</p>
+    <div class="hero-btns">
+      <a href="#reservas" class="btn-primary">Faça sua Reserva</a>
+      <a href="#sobre" class="btn-outline">Conheça a Fazenda</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Explore</span>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900&q=80" alt="Vista da fazenda com lago">
+        <div class="about-badge-box">
+          <div class="num">30</div>
+          <div class="label">Anos de história</div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <span class="section-tag">Nossa história</span>
+        <h2 class="section-title">Tradição, natureza<br>e <em>hospitalidade genuína</em></h2>
+        <div class="divider"></div>
+        <p class="section-body">
+          A Fazenda Itaygua nasceu do sonho de criar um espaço onde o tempo desacelera. Localizada na Rodovia Antônio Machado Sant'Anna, km 6, a apenas minutos de Ribeirão Preto, nossa fazenda combina a essência do campo com o conforto moderno.
+        </p>
+        <p class="section-body" style="margin-top: 1rem;">
+          Com lago de pesca, piscina, restaurante premiado e acomodações confortáveis, somos o destino ideal para famílias, casais e viajantes que buscam um contato verdadeiro com a natureza.
+        </p>
+        <div class="stats-row">
+          <div class="stat"><div class="stat-num">4,4★</div><div class="stat-label">Avaliação média</div></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><div class="stat-num">282+</div><div class="stat-label">Avaliações</div></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><div class="stat-num">17</div><div class="stat-label">Apartamentos</div></div>
+        </div>
+        <div style="margin-top: 2rem;"><a href="#reservas" class="btn-primary">Reserve agora</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUARTOS -->
+<section id="quartos" class="quartos">
+  <div class="container">
+    <div class="quartos-header reveal">
+      <span class="section-tag">Acomodações</span>
+      <h2 class="section-title">Conforto com <em>vista para a natureza</em></h2>
+      <div class="divider" style="margin: 1.2rem auto;"></div>
+      <p class="section-body">Quartos com vista para o lago, ar-condicionado, TV flat e todo o conforto para o seu descanso.</p>
+    </div>
+    <div class="quartos-grid">
+      <div class="quarto-card reveal">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80" alt="Quarto Standard">
+        <div class="quarto-info">
+          <div class="quarto-tipo">Acomodação</div>
+          <div class="quarto-nome">Quarto Standard</div>
+          <p class="quarto-desc">Confortável e aconchegante, ideal para viajantes que buscam praticidade e boa localização.</p>
+          <div class="quarto-amenities">
+            <span class="amenity">Ar-condicionado</span>
+            <span class="amenity">TV</span>
+            <span class="amenity">Wi-Fi</span>
+          </div>
+        </div>
+      </div>
+      <div class="quarto-card reveal">
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=700&q=80" alt="Quarto Vista Lago">
+        <div class="quarto-info">
+          <div class="quarto-tipo">Destaque</div>
+          <div class="quarto-nome">Quarto Vista Lago</div>
+          <p class="quarto-desc">Acorde com a vista privilegiada para o lago da fazenda. A escolha favorita dos casais.</p>
+          <div class="quarto-amenities">
+            <span class="amenity">Vista lago</span>
+            <span class="amenity">Varanda</span>
+            <span class="amenity">Frigobar</span>
+          </div>
+        </div>
+      </div>
+      <div class="quarto-card reveal">
+        <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=700&q=80" alt="Suíte Família">
+        <div class="quarto-info">
+          <div class="quarto-tipo">Família</div>
+          <div class="quarto-nome">Suíte Família</div>
+          <p class="quarto-desc">Ampla e completa para toda a família curtir juntos, com espaço, conforto e privacidade.</p>
+          <div class="quarto-amenities">
+            <span class="amenity">2 quartos</span>
+            <span class="amenity">Sala</span>
+            <span class="amenity">Banheiro duplo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 2.5rem;"><a href="#reservas" class="btn-primary">Consultar disponibilidade</a></div>
+  </div>
+</section>
+
+<!-- RESTAURANTE -->
+<section id="restaurante" class="restaurante">
+  <div class="container">
+    <div class="rest-grid">
+      <div class="reveal">
+        <span class="section-tag">Gastronomia</span>
+        <h2 class="section-title">Ita Restaurante —<br><em>sabores do campo</em></h2>
+        <div class="divider"></div>
+        <p class="section-body">Um buffet generoso com pratos da culinária brasileira, frescos e saborosos, servidos com a hospitalidade que só o interior de São Paulo tem. Café da manhã incluso, almoço de domingo especial.</p>
+        <div class="menu-preview">
+          <div class="menu-item"><div class="menu-item-name">Café da Manhã</div><div class="menu-item-desc">Buffet completo, incluído na diária</div></div>
+          <div class="menu-item"><div class="menu-item-name">Almoço Bufê</div><div class="menu-item-desc">Culinária regional ao prato</div></div>
+          <div class="menu-item"><div class="menu-item-name">Frutos do Pesqueiro</div><div class="menu-item-desc">Peixe fresco do nosso lago</div></div>
+          <div class="menu-item"><div class="menu-item-name">Petiscos & Bebidas</div><div class="menu-item-desc">No bar à beira da piscina</div></div>
+        </div>
+      </div>
+      <div class="rest-img reveal">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Restaurante Itaygua">
+        <div class="rest-hours">
+          <h4>Horários</h4>
+          <p>Café da manhã: 7h — 10h<br>Almoço: 12h — 15h<br>Jantar (fim de semana): 19h — 22h<br>Bar: 11h — 22h</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAZER -->
+<section id="lazer" class="lazer">
+  <div class="container">
+    <div class="lazer-header reveal">
+      <span class="section-tag">Lazer & Atividades</span>
+      <h2 class="section-title">Diversão para <em>toda a família</em></h2>
+    </div>
+    <div class="lazer-grid">
+      <div class="lazer-card reveal">
+        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80" alt="Piscina">
+        <div class="lazer-overlay">
+          <div class="lazer-icon">🏊</div>
+          <div class="lazer-name">Piscina com Toboágua</div>
+          <div class="lazer-desc">Piscina externa com escorregador aquático, perfeita para os dias quentes do interior paulista.</div>
+        </div>
+      </div>
+      <div class="lazer-card reveal">
+        <img src="https://images.unsplash.com/photo-1534251369789-5cf2d8f83200?w=600&q=80" alt="Pesqueiro">
+        <div class="lazer-overlay">
+          <div class="lazer-icon">🎣</div>
+          <div class="lazer-name">Lago Pesqueiro</div>
+          <div class="lazer-desc">Relaxe à beira do lago e experimente a pesca esportiva em meio à natureza exuberante.</div>
+        </div>
+      </div>
+      <div class="lazer-card reveal">
+        <img src="https://images.unsplash.com/photo-1575783970733-1aaedde1db74?w=600&q=80" alt="Área infantil">
+        <div class="lazer-overlay">
+          <div class="lazer-icon">🎪</div>
+          <div class="lazer-name">Área Infantil</div>
+          <div class="lazer-desc">Playground completo para as crianças se divertirem com segurança enquanto os adultos relaxam.</div>
+        </div>
+      </div>
+      <div class="lazer-card reveal">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="Academia">
+        <div class="lazer-overlay">
+          <div class="lazer-icon">🏋️</div>
+          <div class="lazer-name">Academia & Esportes</div>
+          <div class="lazer-desc">Academia equipada, sinuca, ping pong e muito mais para manter a energia lá em cima.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria" class="galeria">
+  <div class="container">
+    <div class="galeria-header reveal">
+      <span class="section-tag">Galeria</span>
+      <h2 class="section-title">Conheça a <em>Fazenda Itaygua</em></h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=900&q=80" alt="Fazenda">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1501426026826-31c667bdf23d?w=500&q=80" alt="Natureza">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=500&q=80" alt="Piscina">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="Restaurante">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500&q=80" alt="Quarto">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoimentos">
+  <div class="container">
+    <div class="dep-header reveal">
+      <span class="section-tag">Depoimentos</span>
+      <h2 class="section-title" style="color:var(--creme);">O que nossos <em>hóspedes dizem</em></h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card reveal">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"O local é muito bom e tranquilo, com diversas atividades para as crianças, e a piscina é maravilhosa. Recomendo a todos!"</p>
+        <div class="dep-author">— Frederico, São Paulo</div>
+      </div>
+      <div class="dep-card reveal">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Fomos muito bem servidos, um lugar super agradável. Amamos a piscina e o pacote todo. Estão de parabéns!"</p>
+        <div class="dep-author">— Fatima, Ribeirão Preto</div>
+      </div>
+      <div class="dep-card reveal">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"A localização, limpeza, atendimento e privacidade foram impecáveis. Um refúgio perfeito para descansar do agito da cidade."</p>
+        <div class="dep-author">— Fernando, Campinas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVAS -->
+<section id="reservas" class="reservas">
+  <div class="reservas-inner">
+    <div class="reveal">
+      <span class="section-tag">Reservas</span>
+      <h2 class="section-title">Planeje sua <em>estadia dos sonhos</em></h2>
+      <div class="divider"></div>
+      <p class="section-body" style="margin: 0 auto;">Preencha o formulário e entraremos em contato para confirmar sua reserva. Ou se preferir, ligue: <strong style="color:var(--verde);">(16) 3972-3456</strong></p>
+    </div>
+    <div class="form-grid reveal">
+      <div class="form-group">
+        <label>Nome completo</label>
+        <input type="text" placeholder="Seu nome">
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" placeholder="seu@email.com">
+      </div>
+      <div class="form-group">
+        <label>Telefone / WhatsApp</label>
+        <input type="tel" placeholder="(16) 9 0000-0000">
+      </div>
+      <div class="form-group">
+        <label>Tipo de acomodação</label>
+        <select>
+          <option value="">Selecione...</option>
+          <option>Quarto Standard</option>
+          <option>Quarto Vista Lago</option>
+          <option>Suíte Família</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Check-in</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Check-out</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Adultos</label>
+        <select>
+          <option>1 adulto</option>
+          <option>2 adultos</option>
+          <option>3 adultos</option>
+          <option>4+ adultos</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Crianças</label>
+        <select>
+          <option>Nenhuma</option>
+          <option>1 criança</option>
+          <option>2 crianças</option>
+          <option>3+ crianças</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Observações</label>
+        <textarea placeholder="Algum pedido especial? Aniversário, lua de mel..."></textarea>
+      </div>
+    </div>
+    <div class="form-submit reveal">
+      <button class="btn-primary" onclick="submitForm()">Solicitar Reserva</button>
+      <p class="form-note">Você receberá uma confirmação em até 24 horas úteis.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="contato">
+  <div class="contato-grid">
+    <div class="contato-item reveal">
+      <div class="contato-icon">📍</div>
+      <h4>Localização</h4>
+      <p>Rod. Antônio Machado Sant'Anna, Km 6<br>Bonfim Paulista — Ribeirão Preto, SP<br>CEP: 14110-000</p>
+    </div>
+    <div class="contato-item reveal">
+      <div class="contato-icon">📞</div>
+      <h4>Fale Conosco</h4>
+      <p><a href="tel:1639723456">(16) 3972-3456</a><br><br>Atendimento 24 horas<br>7 dias por semana</p>
+    </div>
+    <div class="contato-item reveal">
+      <div class="contato-icon">💬</div>
+      <h4>Redes Sociais</h4>
+      <p>
+        <a href="https://www.facebook.com/itarestaurantepesqueiro/" target="_blank">Facebook</a><br>
+        <a href="https://wa.me/551639723456" target="_blank">WhatsApp</a><br>
+        <a href="https://fazendaitaygua.com.br" target="_blank">fazendaitaygua.com.br</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Fazenda <span>Itaygua</span></div>
+    <div class="footer-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#quartos">Acomodações</a>
+      <a href="#restaurante">Restaurante</a>
+      <a href="#lazer">Lazer</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <p class="footer-copy">© 2025 Fazenda Itaygua — Hotel, Restaurante & Pesqueiro. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/551639723456" class="whatsapp-btn" target="_blank" title="Fale pelo WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Solicitação enviada! Entraremos em contato em breve.</div>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hero animation
+  window.addEventListener('load', () => {
+    document.getElementById('heroBg').classList.add('loaded');
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 100);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Form submit
+  function submitForm() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+</script>
+</body>
+</html>
